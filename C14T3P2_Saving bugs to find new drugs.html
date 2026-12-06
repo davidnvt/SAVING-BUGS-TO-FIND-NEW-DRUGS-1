@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: Saving bugs to find new drugs | Academic Practice</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 6px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 58%; line-height: 1.5; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .match-exp-title, .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .match-exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+    .notes-box p { margin: 6px 0; }
+    .match-table.wide td:first-child, .match-table.wide th:first-child { width: 46%; }
+    .match-table.wide th, .match-table.wide td { padding: 7px 3px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Saving bugs to find new drugs</h1>
+
+        <p><span class="para-letter">A</span>More drugs than you might think are derived from, or inspired by, compounds found in living things. Looking to nature for the soothing and curing of our ailments is nothing new – we have been doing it for tens of thousands of years. You only have to look at other primates – such as the capuchin monkeys who rub themselves with toxin-oozing millipedes to deter mosquitoes, or the chimpanzees who use noxious forest plants to rid themselves of intestinal parasites – to realise that our ancient ancestors too probably had a basic grasp of medicine.</p>
+        <p><span class="para-letter">B</span>Pharmaceutical science and chemistry built on these ancient foundations and perfected the extraction, characterisation, modification and testing of these natural products. Then, for a while, modern pharmaceutical science moved its focus away from nature and into the laboratory, designing chemical compounds from scratch. The main cause of this shift is that although there are plenty of promising chemical compounds in nature, finding them is far from easy. Securing sufficient numbers of the organism in question, isolating and characterising the compounds of interest, and producing large quantities of these compounds are all significant hurdles.</p>
+        <p><span class="para-letter">C</span>Laboratory-based drug discovery has achieved varying levels of success, something which has now prompted the development of new approaches focusing once again on natural products. With the ability to mine genomes for useful compounds, it is now evident that we have barely scratched the surface of nature's molecular diversity. This realisation, together with several looming health crises, such as antibiotic resistance, has put bioprospecting – the search for useful compounds in nature – firmly back on the map.</p>
+        <p><span class="para-letter">D</span>Insects are the undisputed masters of the terrestrial domain, where they occupy every possible niche. Consequently, they have a bewildering array of interactions with other organisms, something which has driven the evolution of an enormous range of very interesting compounds for defensive and offensive purposes. Their remarkable diversity exceeds that of every other group of animals on the planet combined. Yet even though insects are far and away the most diverse animals in existence, their potential as sources of therapeutic compounds is yet to be realised.</p>
+        <p><span class="para-letter">E</span>From the tiny proportion of insects that have been investigated, several promising compounds have been identified. For example, alloferon, an antimicrobial compound produced by blow fly larvae, is used as an antiviral and antitumor agent in South Korea and Russia. The larvae of a few other insect species are being investigated for the potent antimicrobial compounds they produce. Meanwhile, a compound from the venom of the wasp Polybia paulista has potential in cancer treatment.</p>
+        <p><span class="para-letter">F</span>Why is it that insects have received relatively little attention in bioprospecting? Firstly, there are so many insects that, without some manner of targeted approach, investigating this huge variety of species is a daunting task. Secondly, insects are generally very small, and the glands inside them that secrete potentially useful compounds are smaller still. This can make it difficult to obtain sufficient quantities of the compound for subsequent testing. Thirdly, although we consider insects to be everywhere, the reality of this ubiquity is vast numbers of a few extremely common species. Many insect species are infrequently encountered and very difficult to rear in captivity, which, again, can leave us with insufficient material to work with.</p>
+        <p><span class="para-letter">G</span>My colleagues and I at Aberystwyth University in the UK have developed an approach in which we use our knowledge of ecology as a guide to target our efforts. The creatures that particularly interest us are the many insects that secrete powerful poison for subduing prey and keeping it fresh for future consumption. There are even more insects that are masters of exploiting filthy habitats, such as faeces and carrion, where they are regularly challenged by thousands of microorganisms. These insects have many antimicrobial compounds for dealing with pathogenic bacteria and fungi, suggesting that there is certainly potential to find many compounds that can serve as or inspire new antibiotics.</p>
+        <p><span class="para-letter">H</span>Although natural history knowledge points us in the right direction, it doesn't solve the problems associated with obtaining useful compounds from insects. Fortunately, it is now possible to snip out the stretches of the insect's DNA that carry the codes for the interesting compounds and insert them into cell lines that allow larger quantities to be produced. And although the slow process from isolating and characterising compounds with desirable qualities to developing a commercial product is very long and full of pitfalls, the variety of successful animal-derived pharmaceuticals on the market demonstrates there is a precedent here that is worth exploring.</p>
+        <p><span class="para-letter">I</span>With every bit of wilderness that disappears, we deprive ourselves of potential medicines. As much as I'd love to help develop a groundbreaking insect-derived medicine, my main motivation for looking at insects in this way is conservation. I sincerely believe that all species, however small and seemingly insignificant, have a right to exist for their own sake. If we can shine a light on the darker recesses of nature's medicine cabinet, exploring the useful chemistry of the most diverse animals on the planet, I believe we can make people think differently about the value of nature.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q14: "C", q15: "H", q16: "A", q17: "F", q18: "I", q19: "B", q20: "E",
+        mc21: ["B", "C"],
+        q23: ["ecology"], q24: ["prey"], q25: ["habitats"], q26: ["antibiotics"]
+    };
+    const LETTERS = 'ABCDEFGHI'.split('');
+
+    const matchItems = [
+        { num: 14, text: "mention of factors driving a renewed interest in natural medicinal compounds" },
+        { num: 15, text: "how recent technological advances have made insect research easier" },
+        { num: 16, text: "examples of animals which use medicinal substances from nature" },
+        { num: 17, text: "reasons why it is challenging to use insects in drug research" },
+        { num: 18, text: "reference to how interest in drug research may benefit wildlife" },
+        { num: 19, text: "a reason why nature-based medicines fell out of favour for a period" },
+        { num: 20, text: "an example of an insect-derived medicine in use at the moment" }
+    ];
+    const mcOptions = {
+        A: "the huge number of individual insects in the world",
+        B: "the variety of substances insects have developed to protect themselves",
+        C: "the potential to extract and make use of insects' genetic codes",
+        D: "the similarities between different species of insect",
+        E: "the manageable size of most insects"
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        14: {
+            kw: "<b>factors</b> driving a <b>renewed interest</b> in natural medicinal compounds",
+            loc: "Đoạn C",
+            quote: "Laboratory-based drug discovery has achieved <b>varying levels of success</b>, something which has now prompted the development of new approaches <b>focusing once again on natural products</b>. With the ability to <b>mine genomes</b> ... This realisation, together with several <b>looming health crises, such as antibiotic resistance</b>, has put bioprospecting ... <b>firmly back on the map</b>.",
+            vi: "\"renewed interest\" (sự quan tâm trở lại) = \"focusing once again\" hoặc \"back on the map\". Các \"factors\" (yếu tố thúc đẩy) gồm: thuốc tổng hợp trong phòng thí nghiệm chỉ thành công ở mức khác nhau, khả năng khai thác bộ gen, và các khủng hoảng sức khỏe như kháng kháng sinh. Đáp án: <b>C</b>.",
+            tip: "Đoạn B nói chiều ngược lại: khoa học dời sự chú ý <b>khỏi</b> thiên nhiên. Đừng nhầm hai đoạn."
+        },
+        15: {
+            kw: "recent <b>technological advances</b> have made <b>insect research easier</b>",
+            loc: "Đoạn H, câu 2",
+            quote: "Fortunately, <b>it is now possible</b> to snip out the stretches of the insect's DNA that carry the codes for the interesting compounds and insert them into cell lines that allow larger quantities to be produced.",
+            vi: "\"recent technological advances\" ứng với kỹ thuật cắt đoạn DNA của côn trùng rồi đưa vào dòng tế bào (\"it is now possible\" cho thấy đây là bước tiến mới). \"made ... easier\": kỹ thuật này giúp sản xuất lượng hợp chất lớn hơn, giải quyết vấn đề thiếu nguyên liệu. Đáp án: <b>H</b>.",
+            tip: "Đoạn C có \"mine genomes\" (khai thác bộ gen), nhưng đó là nói về thiên nhiên nói chung, không riêng côn trùng, và không nói giúp nghiên cứu côn trùng dễ hơn."
+        },
+        16: {
+            kw: "examples of <b>animals</b> which use medicinal substances from nature",
+            loc: "Đoạn A, câu 3",
+            quote: "...such as the <b>capuchin monkeys</b> who rub themselves with toxin-oozing millipedes to deter mosquitoes, or the <b>chimpanzees</b> who use noxious forest plants to rid themselves of intestinal parasites...",
+            vi: "Hai ví dụ động vật tự \"chữa bệnh\" bằng thứ có sẵn trong tự nhiên: khỉ mũ chà xát cuốn chiếu tiết độc lên người để đuổi muỗi, và tinh tinh dùng cây độc trong rừng để tống ký sinh trùng đường ruột. \"examples\" (số nhiều) khớp với hai ví dụ. Đáp án: <b>A</b>.",
+            tip: ""
+        },
+        17: {
+            kw: "<b>reasons</b> why it is <b>challenging</b> to use insects in drug research",
+            loc: "Đoạn F",
+            quote: "Why is it that insects have received relatively little attention in bioprospecting? <b>Firstly</b>, there are so many insects ... <b>Secondly</b>, insects are generally very small ... <b>Thirdly</b>, ... Many insect species are infrequently encountered and very difficult to rear in captivity...",
+            vi: "Đoạn F liệt kê 3 lý do khó khăn: (1) quá nhiều loài, nghiên cứu rất \"daunting\" (nản lòng); (2) côn trùng và tuyến tiết của chúng rất nhỏ nên khó lấy đủ hợp chất; (3) nhiều loài hiếm gặp và khó nuôi. \"challenging\" = \"daunting\", \"difficult\". Đáp án: <b>F</b>.",
+            tip: "Đoạn B cũng nói về các \"hurdles\" (trở ngại), nhưng đó là khó khăn khi tìm hợp chất trong <b>thiên nhiên nói chung</b>, không riêng côn trùng."
+        },
+        18: {
+            kw: "drug research may <b>benefit wildlife</b>",
+            loc: "Đoạn I",
+            quote: "...my main motivation for looking at insects in this way is <b>conservation</b>. I sincerely believe that all species ... have a right to exist for their own sake. ... I believe we can <b>make people think differently about the value of nature</b>.",
+            vi: "Tác giả hy vọng việc nghiên cứu thuốc từ côn trùng sẽ khiến mọi người nhìn nhận khác về giá trị của thiên nhiên, từ đó thúc đẩy <b>bảo tồn</b> (conservation). \"benefit wildlife\" = bảo tồn, coi trọng thiên nhiên. Đáp án: <b>I</b>.",
+            tip: ""
+        },
+        19: {
+            kw: "a <b>reason</b> why nature-based medicines <b>fell out of favour for a period</b>",
+            loc: "Đoạn B, câu 2–3",
+            quote: "Then, <b>for a while</b>, modern pharmaceutical science <b>moved its focus away from nature</b> and into the laboratory... <b>The main cause of this shift</b> is that although there are plenty of promising chemical compounds in nature, <b>finding them is far from easy</b>.",
+            vi: "\"fell out of favour\" (không còn được ưa chuộng) = \"moved its focus away from nature\". \"for a period\" = \"for a while\". \"a reason\" = \"the main cause\", tức là việc tìm hợp chất trong tự nhiên rất khó. Đáp án: <b>B</b>.",
+            tip: ""
+        },
+        20: {
+            kw: "an <b>insect-derived medicine in use at the moment</b>",
+            loc: "Đoạn E, câu 2",
+            quote: "For example, <b>alloferon</b>, an antimicrobial compound produced by <b>blow fly larvae</b>, <b>is used</b> as an antiviral and antitumor agent in South Korea and Russia.",
+            vi: "Alloferon được lấy từ ấu trùng ruồi nhặng (insect-derived) và <b>đang được dùng</b> (\"is used\" = \"in use at the moment\") làm thuốc kháng virus và chống khối u ở Hàn Quốc và Nga. Đáp án: <b>E</b>.",
+            tip: "Hợp chất từ nọc ong bắp cày Polybia paulista trong cùng đoạn chỉ \"has potential\" (có tiềm năng), <b>chưa</b> được dùng, nên không khớp với \"in use\"."
+        },
+        mc21: {
+            loc: "Đoạn D và đoạn H",
+            quote: "(D) ...something which has driven the evolution of <b>an enormous range of very interesting compounds for defensive and offensive purposes</b>.<br>(H) ...it is now possible to <b>snip out the stretches of the insect's DNA that carry the codes</b> for the interesting compounds and insert them into cell lines...",
+            vi: "Câu hỏi: điều gì khiến côn trùng <b>đáng quan tâm</b> với nghiên cứu thuốc? (1) Côn trùng tạo ra rất nhiều loại hợp chất để phòng vệ và tấn công (<b>B</b>). (2) Có thể tách đoạn DNA mang mã của hợp chất rồi đưa vào dòng tế bào để sản xuất (<b>C</b>).",
+            opts: {
+                A: "Đoạn F nói số lượng loài quá lớn khiến việc nghiên cứu \"a daunting task\" (rất khó khăn). Đây là trở ngại, không phải điểm hấp dẫn.",
+                B: "\"variety of substances\" = \"an enormous range of very interesting compounds\". \"to protect themselves\" = \"for defensive purposes\".",
+                C: "\"extract and make use of insects' genetic codes\" = \"snip out the stretches of the insect's DNA that carry the codes ... insert them into cell lines\".",
+                D: "Bài nhấn mạnh sự <b>đa dạng</b> (diversity) của côn trùng, không nói về điểm giống nhau giữa các loài.",
+                E: "Đoạn F nói côn trùng rất nhỏ nên khó lấy đủ hợp chất. Kích thước nhỏ là khó khăn, không phải \"manageable\" (dễ xử lý)."
+            },
+            tip: "Phương án A và E lấy ý từ đoạn F nhưng đảo nghĩa: bài coi đó là khó khăn, còn đề hỏi điều làm côn trùng đáng quan tâm."
+        },
+        23: {
+            kw: "using their <b>expertise</b> in ___ when undertaking bioprospecting",
+            loc: "Đoạn G, câu 1",
+            quote: "My colleagues and I at Aberystwyth University in the UK have developed an approach in which we use our <b>knowledge of ecology</b> as a guide to target our efforts.",
+            vi: "\"expertise in\" (chuyên môn về) = \"knowledge of\". \"Ross Piper and fellow zoologists\" = \"My colleagues and I\". Đáp án: <b>ecology</b> (sinh thái học).",
+            tip: "Đoạn H có \"natural history knowledge\", nhưng đó là 2 từ, và câu đầu đoạn G mới đúng vị trí theo thứ tự tóm tắt."
+        },
+        24: {
+            kw: "compounds to <b>overpower</b> and <b>preserve</b> their ___",
+            loc: "Đoạn G, câu 2",
+            quote: "...the many insects that secrete powerful poison for <b>subduing prey</b> and <b>keeping it fresh</b> for future consumption.",
+            vi: "\"overpower\" = \"subduing\" (khuất phục), \"preserve\" = \"keeping it fresh\" (giữ tươi). Đối tượng bị khuất phục và giữ tươi là <b>prey</b> (con mồi).",
+            tip: "Không chọn \"poison\", vì đó là thứ côn trùng tiết ra, chính là \"compounds\" trong câu tóm tắt."
+        },
+        25: {
+            kw: "protect themselves from <b>pathogenic bacteria and fungi</b> found in their ___",
+            loc: "Đoạn G, câu 3–4",
+            quote: "There are even more insects that are masters of exploiting <b>filthy habitats</b>, such as faeces and carrion, where they are regularly challenged by thousands of microorganisms. These insects have many antimicrobial compounds for dealing with <b>pathogenic bacteria and fungi</b>...",
+            vi: "Vi khuẩn và nấm gây bệnh có trong những <b>môi trường sống</b> bẩn thỉu mà côn trùng khai thác. Sau tính từ sở hữu \"their\" cần một danh từ chỉ nơi chốn: <b>habitats</b>.",
+            tip: "Không chọn \"faeces\" (phân) hay \"carrion\" (xác thối), vì đó chỉ là ví dụ của \"habitats\" và đề chỉ cho một từ."
+        },
+        26: {
+            kw: "development of <b>drugs such as</b> ___",
+            loc: "Đoạn G, câu cuối",
+            quote: "...suggesting that there is certainly potential to find many compounds that can <b>serve as or inspire new antibiotics</b>.",
+            vi: "\"useful in the development of drugs\" = \"serve as or inspire new ...\". Loại thuốc được nêu tên là <b>antibiotics</b> (thuốc kháng sinh).",
+            tip: "Không viết \"antimicrobial\", vì đó là tính từ, không phải một loại thuốc."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => ({ q14:"",q15:"",q16:"",q17:"",q18:"",q19:"",q20:"", mc21: [], q23:"",q24:"",q25:"",q26:"" });
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => n >= 23;
+    const mcScore = () => user.mc21.filter(l => CORRECT.mc21.includes(l)).length;
+
+    function isCorrect(n) {
+        if (n === 21) return mcScore() >= 1;
+        if (n === 22) return mcScore() >= 2;
+        const v = user['q' + n];
+        if (!v) return false;
+        if (isGap(n)) return CORRECT['q' + n].includes(v.trim().toLowerCase().replace(/\s+/g, ' '));
+        return v === CORRECT['q' + n];
+    }
+    function isAnswered(n) {
+        if (n === 21) return user.mc21.length >= 1;
+        if (n === 22) return user.mc21.length >= 2;
+        return !!user['q' + n];
+    }
+    const correctText = n => isGap(n) ? CORRECT['q' + n][0] : CORRECT['q' + n];
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = explanations[n], ok = isCorrect(n);
+        const yours = user['q' + n] || "(bỏ trống)";
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${esc(yours)}</u> | Đáp án: <u>${correctText(n)}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function mcExpHtml() {
+        const e = explanations.mc21, s = mcScore();
+        const yours = user.mc21.length ? [...user.mc21].sort().join(', ') : '(bỏ trống)';
+        return `
+            <div class="verdict">Câu 21–22: đúng ${s}/2 | Bạn chọn: <u>${yours}</u> | Đáp án: <u>${CORRECT.mc21.join(', ')}</u></div>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            <p><b>Phân tích từng phương án:</b></p>
+            <ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${CORRECT.mc21.includes(L) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-match">
+            <h2>Questions 14–20</h2>
+            <div class="q-instr">
+                <p>Reading Passage has nine paragraphs, <b>A–I</b>.</p>
+                <p>Which paragraph contains the following information?</p>
+                <p>Write the correct letter, <b>A–I</b>, in boxes 14–20 on your answer sheet.</p>
+            </div>
+            <table class="match-table wide">
+                <thead><tr><th></th>${LETTERS.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+                <tbody>
+                ${matchItems.map(it => `
+                    <tr id="q-${it.num}">
+                        <td><b>${it.num}</b>${it.text}</td>
+                        ${LETTERS.map(L => `<td class="cell" data-q="${it.num}" data-val="${L}"><input type="radio" name="q${it.num}" value="${L}" aria-label="${it.num} ${L}" ${user['q' + it.num] === L ? 'checked' : ''} ${dis}></td>`).join('')}
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            <div class="match-exp-title" id="matchExpTitle">Giải thích chi tiết câu 14–20</div>
+            ${matchItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="q-21">
+            <h2 id="q-22">Questions 21 and 22</h2>
+            <div class="q-instr">
+                <p>Choose <b>TWO</b> letters, <b>A–E</b>.</p>
+                <p>Write the correct letters in boxes 21 and 22 on your answer sheet.</p>
+            </div>
+            <div class="mc-question">Which <b>TWO</b> of the following make insects interesting for drug research?</div>
+            <div class="mc-options" id="opts-mc21">
+                ${Object.entries(mcOptions).map(([L, t]) => `
+                <label data-val="${L}"><input type="checkbox" value="${L}" ${user.mc21.includes(L) ? 'checked' : ''} ${dis}><b>${L}</b><span>${t}</span></label>`).join('')}
+            </div>
+            <div class="exp" id="exp-mc21"></div>
+        </div>
+
+        <div class="q-block" id="block-sum">
+            <h2>Questions 23–26</h2>
+            <div class="q-instr">
+                <p>Complete the summary below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 23–26 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <p>Ross Piper and fellow zoologists at Aberystwyth University are using their expertise in <span id="q-23">${gap(23)}</span> when undertaking bioprospecting with insects. They are especially interested in the compounds that insects produce to overpower and preserve their <span id="q-24">${gap(24)}</span>. They are also interested in compounds which insects use to protect themselves from pathogenic bacteria and fungi found in their <span id="q-25">${gap(25)}</span>. Piper hopes that these substances will be useful in the development of drugs such as <span id="q-26">${gap(26)}</span>.</p>
+            </div>
+            <div class="notes-exp-title" id="notesExpTitle">Giải thích chi tiết câu 23–26</div>
+            ${[23, 24, 25, 26].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>
+        <button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        for (let n = 14; n <= 20; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user['q' + n] = e.target.value;
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.match-table td.cell').forEach(td => td.addEventListener('click', e => {
+            if (submitted || e.target.tagName === 'INPUT' || !getSelection().isCollapsed) return;
+            const r = td.querySelector('input'); r.checked = true; r.dispatchEvent(new Event('change'));
+        }));
+        document.querySelectorAll('#opts-mc21 input').forEach(cb => cb.addEventListener('change', e => {
+            const v = e.target.value;
+            if (e.target.checked) {
+                if (user.mc21.length >= 2) { e.target.checked = false; toast('Chỉ được chọn TWO (2) phương án.'); return; }
+                user.mc21.push(v);
+            } else user.mc21 = user.mc21.filter(x => x !== v);
+            updateNav();
+        }));
+        for (let n = 23; n <= 26; n++) {
+            document.getElementById(`inp-${n}`).addEventListener('input', e => { user['q' + n] = e.target.value.trim(); updateNav(); });
+        }
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 2</span>`;
+        for (let n = 14; n <= 26; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const el = document.getElementById(`q-${n === 22 ? 21 : n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: (n === 21 || n === 22) ? 'start' : 'center' });
+            const inp = document.getElementById(`inp-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 14; n <= 26; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 14; n <= 26; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        const singles = [14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 26];
+        for (const n of singles) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (isGap(n)) {
+                document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            } else {
+                document.querySelectorAll(`#q-${n} td.cell`).forEach(td => {
+                    if (td.dataset.val === CORRECT['q' + n]) td.classList.add('is-correct');
+                    else if (td.dataset.val === user['q' + n]) td.classList.add('is-wrong');
+                });
+            }
+        }
+        const s = mcScore();
+        score += s;
+        const mbox = document.getElementById('exp-mc21');
+        mbox.innerHTML = mcExpHtml();
+        mbox.className = `exp show ${s === 2 ? 'ok' : 'bad'}`;
+        document.querySelectorAll('#opts-mc21 label').forEach(l => {
+            if (CORRECT.mc21.includes(l.dataset.val)) l.classList.add('is-correct');
+            else if (user.mc21.includes(l.dataset.val)) l.classList.add('is-wrong');
+        });
+        document.getElementById('matchExpTitle').classList.add('show');
+        document.getElementById('notesExpTitle').classList.add('show');
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
